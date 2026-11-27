@@ -3,7 +3,7 @@ const cors = require('cors');
 const pool = require('./db');
 
 const authRoutes = require('./routes/auth.routes');
-
+const readingsRoutes = require('./routes/readings.routes');
 
 const app = express();
 
@@ -11,6 +11,7 @@ app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
+app.use('/api/readings', readingsRoutes);
 
 app.get('/api/health', async (req, res) => {
   try {
