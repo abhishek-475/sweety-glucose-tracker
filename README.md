@@ -170,11 +170,8 @@ The database also enforces the value range and the unique `(user, date, slot)` r
 
 ## Screenshots and demo
 
-Screen recording: [Watch the demo](ADD-YOUR-RECORDING-LINK-HERE)
+Screen recording: [Watch the demo](https://drive.google.com/file/d/116-gN07XWbh9X_o_NqJCOBGRU92F_5Pu/view?usp=sharing)
 
-| Login | Dashboard | Reports |
-|---|---|---|
-| ![Login](docs/login.png) | ![Dashboard](docs/dashboard.png) | ![Reports](docs/reports.png) |
 
 ## Notes
 
