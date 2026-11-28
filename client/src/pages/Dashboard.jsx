@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useAuth } from '../AuthContext';
 import api, { getErrorMessage } from '../api';
 import ReadingForm from '../components/ReadingForm';
 import { SLOTS, slotLabel, todayString } from '../constants';
@@ -7,7 +6,6 @@ import { SLOTS, slotLabel, todayString } from '../constants';
 const SLOT_ORDER = SLOTS.map((s) => s.value);
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
   const [date, setDate] = useState(todayString());
   const [readings, setReadings] = useState([]);
   const [editing, setEditing] = useState(null);
@@ -58,15 +56,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="header">
-        <div>
-          <h1>Sweety</h1>
-          <span>Hello, {user.name}</span>
-        </div>
-        <button className="secondary" onClick={logout}>
-          Log out
-        </button>
-      </div>
+      
 
       <div className="card">
         <label>

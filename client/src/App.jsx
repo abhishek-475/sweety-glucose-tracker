@@ -1,20 +1,30 @@
-import { useEffect, useState } from 'react';
-import api from './api';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import Layout from './components/Layout';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import Reports from './pages/Reports';
 
 function App() {
-  const [status, setStatus] = useState('Checking...');
-
-  useEffect(() => {
-    api.get('/health')
-      .then((res) => setStatus(`API: ${res.data.status}`))
-      .catch(() => setStatus('API not reachable'));
-  }, []);
-
   return (
-    <div>
-      <h1>Sweety</h1>
-      <p>{status}</p>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/reports" element={<Reports />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

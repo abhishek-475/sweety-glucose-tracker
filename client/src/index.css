@@ -145,3 +145,63 @@ button.small {
 .empty {
   color: #64748b;
 }
+
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.nav a {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #1f2937;
+  text-decoration: none;
+}
+
+.nav a.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.range {
+  margin: -8px 0 12px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat span {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.stat strong {
+  font-size: 1.4rem;
+}
+
+.unit {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
